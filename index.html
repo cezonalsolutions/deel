@@ -129,7 +129,7 @@ body {
 }
 
 /* ==========================
-   HERO BACKGROUND LAYER
+   HERO BACKGROUND
 ========================== */
 
 .orderDeliveredHero {
@@ -249,7 +249,6 @@ body {
 
 /* ==========================
    DELIVERED IMAGE
-   BACKGROUND LAYER
 ========================== */
 
 .orderDeliveredImageSection {
@@ -267,9 +266,10 @@ body {
 
     border: none;
     box-shadow: none;
-
     overflow: visible;
 }
+
+/* Same Image Zoom */
 
 .orderDeliveredImage {
     position: relative;
@@ -292,6 +292,40 @@ body {
 }
 
 /* ==========================
+   LIGHT GREEN IMAGE FADE
+========================== */
+
+.orderDeliveredImageSection::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 150px;
+
+    z-index: 2;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+
+        rgba(34, 197, 94, 0) 0%,
+
+        rgba(34, 197, 94, 0.08) 20%,
+
+        rgba(34, 197, 94, 0.25) 40%,
+
+        rgba(34, 197, 94, 0.55) 65%,
+
+        rgba(22, 163, 74, 0.92) 90%,
+
+        #16a34a 100%
+    );
+}
+
+/* ==========================
    DELIVERED STATUS
    FRONT LAYER
 ========================== */
@@ -307,12 +341,11 @@ body {
 
     gap: 8px;
 
-    /* Status Over Image */
+    /* Little More Up */
 
-    margin-top: -105px;
+    margin-top: -120px;
+
     padding: 0 0 14px;
-
-    /* Image Visible Behind Text */
 
     background: transparent;
 }
@@ -361,7 +394,6 @@ body {
 
 /* ==========================
    RATING BOX
-   FRONT LAYER
 ========================== */
 
 .orderDeliveredRatingSection {
@@ -453,7 +485,7 @@ body {
     color: #FF007F;
 }
 
-/* Star Tap Animation */
+/* Star Animation */
 
 .orderDeliveredStar:active {
     transform: scale(0.88);
@@ -517,7 +549,7 @@ body {
     padding: 0;
 }
 
-/* Small Green Call Button */
+/* Small Call Button */
 
 .orderDeliveredCallButton {
     position: relative;
@@ -615,13 +647,9 @@ body {
 
 <body>
 
-<!-- ==========================
-     COMPLETE DELIVERED SECTION
-========================== -->
+<!-- Complete Delivered Section -->
 
 <div class="orderDeliveredGreenSection">
-
-    <!-- Hero Background Layer -->
 
     <div class="orderDeliveredHero">
 
@@ -697,7 +725,7 @@ body {
 
         </div>
 
-        <!-- Delivered Image - Behind -->
+        <!-- Delivered Image With Bottom Fade -->
 
         <div class="orderDeliveredImageSection">
 
@@ -710,12 +738,10 @@ body {
     </div>
 
     <!-- ==========================
-         DELIVERED STATUS - FRONT
+         DELIVERED STATUS
     ========================== -->
 
     <div class="orderDeliveredStatusRow">
-
-        <!-- White Circle & Green Tick -->
 
         <div class="orderDeliveredStatusTick"
              aria-hidden="true">
@@ -723,8 +749,6 @@ body {
             <i class="fa-solid fa-check"></i>
 
         </div>
-
-        <!-- Delivered Text -->
 
         <div class="orderDeliveredStatusText">
 
@@ -735,7 +759,7 @@ body {
     </div>
 
     <!-- ==========================
-         RATING BOX - FRONT
+         RATING BOX
     ========================== -->
 
     <div class="orderDeliveredRatingSection">
@@ -750,7 +774,7 @@ body {
 
             </div>
 
-            <!-- Delivery Partner Name -->
+            <!-- Partner Name -->
 
             <div class="orderDeliveredRatingSubtitle">
 
@@ -865,9 +889,7 @@ let deliveredItemsCount = 1;
 
 let orderDeliveredSelectedRating = 0;
 
-/* ==========================
-   RENDER ORDER DETAILS
-========================== */
+/* Render Order Details */
 
 function orderDeliveredRenderHeader() {
 
