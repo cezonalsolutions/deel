@@ -770,7 +770,190 @@ body {
 
 .orderSummaryRestaurantCall:active {
     transform: scale(0.90);
+}.orderSummaryItemsSection {
+    width: 100%;
+    padding: 0 8px 12px;
+    background: #ffffff;
 }
+
+.orderSummaryItemsBox {
+    width: 100%;
+    padding: 14px;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 18px;
+}
+
+/* Items Heading */
+
+.orderSummaryItemsHeading {
+    font-size: 14px;
+    font-weight: 700;
+    color: #181818;
+    margin-bottom: 12px;
+}
+
+/* Items List */
+
+#orderSummaryItemsList {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Individual Item Row */
+
+.orderSummaryItemRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+/* Item Name */
+
+.orderSummaryItemDetails {
+    flex: 1;
+    min-width: 0;
+
+    font-size: 13px;
+    line-height: 19px;
+    font-weight: 500;
+    color: #252525;
+
+    overflow-wrap: anywhere;
+}
+
+/* Item Quantity */
+
+.orderSummaryItemQty {
+    font-size: 12px;
+    font-weight: 400;
+    color: #888888;
+
+    margin-left: 5px;
+    white-space: nowrap;
+}
+
+/* Item Price */
+
+.orderSummaryItemPrice {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    color: #181818;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* ==========================
+   BILL DIVIDER
+========================== */
+
+.orderSummaryBillDivider {
+    width: 100%;
+    height: 1px;
+
+    background: #eeeeee;
+
+    margin: 14px 0;
+}
+
+/* ==========================
+   BILL DETAILS
+========================== */
+
+.orderSummaryBillDetails {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+}
+
+/* Individual Bill Row */
+
+.orderSummaryBillRow {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-size: 12px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #777777;
+}
+
+/* Right Side Amount */
+
+.orderSummaryBillRow span:last-child {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    color: #252525;
+
+    white-space: nowrap;
+    flex-shrink: 0;
+    text-align: right;
+}
+
+/* ==========================
+   TOTAL PAID
+========================== */
+
+.orderSummaryFinalTotal {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+
+    font-size: 15px;
+    font-weight: 700;
+    line-height: 22px;
+    color: #181818;
+
+    padding: 0 0 2px;
+}
+
+#orderSummaryTotalPaid {
+    font-family: Arial, sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    white-space: nowrap;
+}
+
+/* Unified summary card: equal left and right spacing */
+.orderSummaryItemsSection { padding: 0 8px 12px; }
+.orderSummaryItemsBox { padding: 14px; }
+.orderSummaryItemsBox .orderSummaryRestaurantBox {
+    padding: 0;
+    border: none;
+    border-radius: 0;
+    background: transparent;
+}
+
+.orderSummaryInvoiceRow {
+    width: 100%;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 12px;
+}
+.orderSummaryInvoiceButton {
+    font: 600 13px/18px Arial, sans-serif;
+    color: #15803d;
+    background: transparent;
+    border: none;
+    box-shadow: none;
+    text-decoration: none;
+    padding: 0;
+    margin: 0;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+.orderSummaryInvoiceButton:active { opacity: .7; }
+
 </style>
 
 </head>
@@ -1001,9 +1184,9 @@ body {
 <div class="orderDeliveredSummaryHeading">
     <span>ORDER SUMMARY</span>
 </div>
-<div class="orderSummaryRestaurantSection">
-
-    <div class="orderSummaryRestaurantBox">
+<div class="orderSummaryItemsSection">
+    <div class="orderSummaryItemsBox">
+        <div class="orderSummaryRestaurantBox">
 
         <img class="orderSummaryRestaurantImage"
              src="restaurant.webp"
@@ -1030,7 +1213,66 @@ body {
         </button>
 
     </div>
+        <div class="orderSummaryBillDivider"></div>
+        <div class="orderSummaryItemsHeading">
+            Items:
+        </div>
 
+        <!-- Ordered Items -->
+
+        <div id="orderSummaryItemsList"></div>
+
+        <!-- Divider -->
+
+        <div class="orderSummaryBillDivider"></div>
+
+        <!-- Bill Details -->
+
+        <div class="orderSummaryBillDetails">
+
+            <div class="orderSummaryBillRow">
+                <span>Item Total</span>
+                <span id="orderSummaryItemTotal">₹0</span>
+            </div>
+
+            <div class="orderSummaryBillRow">
+                <span>Delivery Charges</span>
+                <span id="orderSummaryDeliveryFee">₹0</span>
+            </div>
+
+            <div class="orderSummaryBillRow">
+                <span>Platform Fee</span>
+                <span id="orderSummaryPlatformFee">₹0</span>
+            </div>
+
+            <div class="orderSummaryBillRow">
+                <span>GST</span>
+                <span id="orderSummaryGST">₹0</span>
+            </div>
+
+        </div>
+
+        <!-- Divider -->
+
+        <div class="orderSummaryBillDivider"></div>
+
+        <!-- Final Total -->
+
+        <div class="orderSummaryFinalTotal">
+
+            <span>Total Paid</span>
+
+            <span id="orderSummaryTotalPaid">
+                ₹0
+            </span>
+
+        </div>
+
+        <div class="orderSummaryInvoiceRow">
+            <button type="button" class="orderSummaryInvoiceButton" onclick="orderSummaryDownloadInvoice()">Download Invoice</button>
+        </div>
+
+    </div>
 </div>
 <script>
 
@@ -1264,6 +1506,153 @@ function orderSummaryCallRestaurant() {
     }
 
     window.location.href = "tel:" + mobile;
+}
+/* ==========================
+   ORDER ITEMS
+========================== */
+
+const orderSummaryItems = [
+    {
+        name: "Chicken Biryani",
+        quantity: 1,
+        price: 180
+    },
+    {
+        name: "Chicken Fry",
+        quantity: 2,
+        price: 120
+    }
+];
+
+/* ==========================
+   ORDER CHARGES
+========================== */
+
+const orderSummaryCharges = {
+    deliveryFee: 30,
+    platformFee: 5,
+    gst: 21
+};
+
+/* Format Indian Currency */
+
+function orderSummaryFormatPrice(amount) {
+
+    return "₹" + Number(amount).toLocaleString("en-IN", {
+        minimumFractionDigits: 0,
+        maximumFractionDigits: 2
+    });
+
+}
+
+/* ==========================
+   RENDER ITEMS & BILL
+========================== */
+
+function orderSummaryRenderItems() {
+
+    const container = document.getElementById(
+        "orderSummaryItemsList"
+    );
+
+    container.innerHTML = "";
+
+    let itemsTotal = 0;
+
+    orderSummaryItems.forEach(function(item) {
+
+        const row = document.createElement("div");
+        row.className = "orderSummaryItemRow";
+
+        /* Item Name */
+
+        const details = document.createElement("div");
+        details.className = "orderSummaryItemDetails";
+        details.textContent = item.name;
+
+        /* Quantity */
+
+        const qty = document.createElement("span");
+        qty.className = "orderSummaryItemQty";
+        qty.textContent = "x" + item.quantity;
+
+        details.appendChild(qty);
+
+        /* Item Price */
+
+        const price = document.createElement("div");
+        price.className = "orderSummaryItemPrice";
+
+        const total =
+            Number(item.price) * Number(item.quantity);
+
+        itemsTotal += total;
+
+        price.textContent =
+            orderSummaryFormatPrice(total);
+
+        row.appendChild(details);
+        row.appendChild(price);
+
+        container.appendChild(row);
+
+    });
+
+    /* ==========================
+       BILL CALCULATION
+    ========================== */
+
+    const deliveryFee =
+        Number(orderSummaryCharges.deliveryFee || 0);
+
+    const platformFee =
+        Number(orderSummaryCharges.platformFee || 0);
+
+    const gst =
+        Number(orderSummaryCharges.gst || 0);
+
+    const finalTotal =
+        itemsTotal +
+        deliveryFee +
+        platformFee +
+        gst;
+
+    /* Update Item Total */
+
+    document.getElementById(
+        "orderSummaryItemTotal"
+    ).textContent = orderSummaryFormatPrice(itemsTotal);
+
+    /* Update Delivery Charges */
+
+    document.getElementById(
+        "orderSummaryDeliveryFee"
+    ).textContent = orderSummaryFormatPrice(deliveryFee);
+
+    /* Update Platform Fee */
+
+    document.getElementById(
+        "orderSummaryPlatformFee"
+    ).textContent = orderSummaryFormatPrice(platformFee);
+
+    /* Update GST */
+
+    document.getElementById(
+        "orderSummaryGST"
+    ).textContent = orderSummaryFormatPrice(gst);
+
+    /* Update Total Paid */
+
+    document.getElementById(
+        "orderSummaryTotalPaid"
+    ).textContent = orderSummaryFormatPrice(finalTotal);
+
+}
+
+orderSummaryRenderItems();
+
+function orderSummaryDownloadInvoice() {
+    window.print();
 }
 </script>
 
