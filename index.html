@@ -645,8 +645,132 @@ body {
         animation: none;
     }
 
+}.orderDeliveredSummaryHeading {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 22px 16px 16px;
+    background: #ffffff;
 }
 
+.orderDeliveredSummaryHeading span {
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    color: #777777;
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.orderDeliveredSummaryHeading::before,
+.orderDeliveredSummaryHeading::after {
+    display: none;
+    content: none;
+}
+.orderSummaryRestaurantSection {
+    width: 100%;
+    padding: 0 8px 12px;
+    background: #ffffff;
+}
+
+.orderSummaryRestaurantBox {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px 12px;
+    background: #ffffff;
+    border: 1px solid #e8e8e8;
+    border-radius: 18px;
+}
+
+/* Restaurant Circle Image */
+
+.orderSummaryRestaurantImage {
+    width: 54px;
+    height: 54px;
+    min-width: 54px;
+    border-radius: 50%;
+    object-fit: cover;
+    background: #f5f5f5;
+    display: block;
+    flex-shrink: 0;
+}
+
+/* Restaurant Details */
+
+.orderSummaryRestaurantDetails {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+/* Restaurant Name */
+
+.orderSummaryRestaurantName {
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 19px;
+    color: #181818;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
+
+/* Restaurant Address */
+
+.orderSummaryRestaurantAddress {
+    font-size: 11px;
+    font-weight: 400;
+    line-height: 16px;
+    color: #888888;
+
+    white-space: normal;
+    overflow-wrap: anywhere;
+    text-overflow: clip;
+}
+
+/* Green Call Button */
+
+.orderSummaryRestaurantCall {
+    width: 36px;
+    height: 36px;
+    min-width: 36px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: #e4f6e9;
+    color: #15803d;
+
+    font-size: 15px;
+    padding: 0;
+    margin: 0;
+
+    cursor: pointer;
+    flex-shrink: 0;
+
+    transition: transform 0.18s ease;
+
+    -webkit-tap-highlight-color: transparent;
+}
+
+.orderSummaryRestaurantCall i {
+    font-size: 15px;
+    line-height: 1;
+}
+
+.orderSummaryRestaurantCall:active {
+    transform: scale(0.90);
+}
 </style>
 
 </head>
@@ -874,7 +998,40 @@ body {
     </div>
 
 </div>
+<div class="orderDeliveredSummaryHeading">
+    <span>ORDER SUMMARY</span>
+</div>
+<div class="orderSummaryRestaurantSection">
 
+    <div class="orderSummaryRestaurantBox">
+
+        <img class="orderSummaryRestaurantImage"
+             src="restaurant.webp"
+             alt="Restaurant">
+
+        <div class="orderSummaryRestaurantDetails">
+
+            <div class="orderSummaryRestaurantName"
+                 id="orderSummaryRestaurantName">
+            </div>
+
+            <div class="orderSummaryRestaurantAddress"
+                 id="orderSummaryRestaurantAddress">
+            </div>
+
+        </div>
+
+        <button class="orderSummaryRestaurantCall"
+                onclick="orderSummaryCallRestaurant()"
+                aria-label="Call restaurant">
+
+            <i class="fa-solid fa-phone-volume"></i>
+
+        </button>
+
+    </div>
+
+</div>
 <script>
 
 /* ==========================
@@ -1057,7 +1214,57 @@ document.getElementById(
     console.log("Open Help & Support");
 
 });
+const orderSummaryRestaurantData = {
+    name: "Sri Venkateswara Family Restaurant",
+    address: "Main Road, Tanuku, Andhra Pradesh",
+    mobile: ""
+};
 
+/* Limit Words Without Dots */
+
+function orderSummaryLimitWords(text, limit) {
+
+    return String(text || "")
+        .trim()
+        .split(/\s+/)
+        .slice(0, limit)
+        .join(" ")
+        .replace(/[,;]+$/, "");
+}
+
+/* Restaurant Name - Only 2 Words */
+
+document.getElementById(
+    "orderSummaryRestaurantName"
+).textContent = orderSummaryLimitWords(
+    orderSummaryRestaurantData.name,
+    2
+);
+
+/* Restaurant Address - Only 3 Words */
+
+document.getElementById(
+    "orderSummaryRestaurantAddress"
+).textContent = orderSummaryLimitWords(
+    orderSummaryRestaurantData.address,
+    3
+);
+
+/* Call Restaurant */
+
+function orderSummaryCallRestaurant() {
+
+    const mobile = String(
+        orderSummaryRestaurantData.mobile || ""
+    ).replace(/[^\d+]/g, "");
+
+    if (!mobile) {
+        alert("Restaurant number unavailable.");
+        return;
+    }
+
+    window.location.href = "tel:" + mobile;
+}
 </script>
 
 </body>
