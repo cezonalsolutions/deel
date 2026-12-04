@@ -954,6 +954,13 @@ body {
 }
 .orderSummaryInvoiceButton:active { opacity: .7; }
 
+
+.orderSummaryFoodRatingTitle {font-size:15px;font-weight:700;color:#181818;margin:0 0 10px;}
+.orderSummaryFoodStars {display:flex;align-items:center;gap:clamp(8px,4vw,18px);}
+.orderSummaryFoodStar {width:34px;height:36px;display:flex;align-items:center;justify-content:center;border:0;background:transparent;padding:0;color:#dedee2;font-size:30px;cursor:pointer;transition:color .18s,transform .18s;}
+.orderSummaryFoodStar.isSelected {color:#FF007F;}
+.orderSummaryFoodStar:active {transform:scale(.88);}
+
 </style>
 
 </head>
@@ -1213,6 +1220,17 @@ body {
         </button>
 
     </div>
+        <div class="orderSummaryBillDivider"></div>
+        <div class="orderSummaryFoodRating">
+            <div class="orderSummaryFoodRatingTitle">How was your food?</div>
+            <div class="orderSummaryFoodStars" role="group" aria-label="Rate your food">
+                <button type="button" class="orderSummaryFoodStar" data-food-rating="1" aria-label="1 stars" aria-pressed="false"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="orderSummaryFoodStar" data-food-rating="2" aria-label="2 stars" aria-pressed="false"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="orderSummaryFoodStar" data-food-rating="3" aria-label="3 stars" aria-pressed="false"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="orderSummaryFoodStar" data-food-rating="4" aria-label="4 stars" aria-pressed="false"><i class="fa-solid fa-star"></i></button>
+                <button type="button" class="orderSummaryFoodStar" data-food-rating="5" aria-label="5 stars" aria-pressed="false"><i class="fa-solid fa-star"></i></button>
+            </div>
+        </div>
         <div class="orderSummaryBillDivider"></div>
         <div class="orderSummaryItemsHeading">
             Items:
@@ -1654,6 +1672,22 @@ orderSummaryRenderItems();
 function orderSummaryDownloadInvoice() {
     window.print();
 }
+
+let orderSummaryFoodRating = 0;
+const orderSummaryFoodStars = document.querySelectorAll('.orderSummaryFoodStar');
+orderSummaryFoodStars.forEach(star => {
+    star.addEventListener('click', () => {
+        orderSummaryFoodRating = Number(star.dataset.foodRating);
+        orderSummaryFoodStars.forEach(button => {
+            const value = Number(button.dataset.foodRating);
+            button.classList.toggle('isSelected', value <= orderSummaryFoodRating);
+            button.setAttribute('aria-pressed', String(value === orderSummaryFoodRating));
+        });
+        console.log('Restaurant rating:', orderSummaryFoodRating);
+        // Connect restaurant rating database here.
+    });
+});
+
 </script>
 
 </body>
