@@ -1,0 +1,444 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+
+<link rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
+<style>
+
+* {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+    font-family: Arial, sans-serif;
+}
+
+/* Complete Green Section */
+
+.orderDeliveredGreenSection {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    background: #16a34a;
+    margin: 0;
+    padding: 0;
+    border: none;
+    overflow: hidden;
+}
+
+/* Header */
+
+.orderDeliveredHeader {
+    position: relative;
+    z-index: 5;
+    width: 100%;
+    background: transparent;
+    color: #ffffff;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+}
+
+/* Top Navigation */
+
+.orderDeliveredTopBar {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 38px 16px 8px;
+}
+
+/* Back & Help Icons */
+
+.orderDeliveredBack,
+.orderDeliveredHelp {
+    width: 36px;
+    height: 36px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border: none;
+    background: transparent;
+    color: #ffffff;
+    font-size: 21px;
+    cursor: pointer;
+    padding: 0;
+}
+
+/* Restaurant Name */
+
+.orderDeliveredRestaurantName {
+    flex: 1;
+    min-width: 0;
+    max-width: 190px;
+    margin: 0 auto;
+    text-align: center;
+    font-size: 16px;
+    font-weight: 600;
+    line-height: 21px;
+    color: #ffffff;
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+}
+
+/* Time & Items */
+
+.orderDeliveredMeta {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+    padding: 2px 12px 14px;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    color: #ffffff;
+    white-space: nowrap;
+    margin: 0;
+    border: none;
+}
+
+.orderDeliveredDot {
+    width: 4px;
+    height: 4px;
+    flex-shrink: 0;
+    background: #ffffff;
+    border-radius: 50%;
+}
+
+/* ==========================
+   BACKGROUND RAYS
+========================== */
+
+.orderDeliveredRays {
+    position: absolute;
+    top: 25px;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+
+    /* Rays Extended Towards Image */
+
+    --image-edge: max(
+        16px,
+        calc(50% - 65px)
+    );
+}
+
+.orderDeliveredRay {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 55, 15, 0.18);
+}
+
+/* Left Top */
+
+.orderDeliveredRay:nth-child(1) {
+    clip-path: polygon(
+        0 0,
+        10% 0,
+        var(--image-edge) 47%
+    );
+}
+
+/* Left Upper Middle */
+
+.orderDeliveredRay:nth-child(2) {
+    clip-path: polygon(
+        0 22%,
+        0 35%,
+        var(--image-edge) 55%
+    );
+}
+
+/* Left Lower Middle */
+
+.orderDeliveredRay:nth-child(3) {
+    clip-path: polygon(
+        0 51%,
+        0 65%,
+        var(--image-edge) 65%
+    );
+}
+
+/* Left Bottom */
+
+.orderDeliveredRay:nth-child(4) {
+    clip-path: polygon(
+        0 82%,
+        0 94%,
+        var(--image-edge) 78%
+    );
+}
+
+/* Right Top */
+
+.orderDeliveredRay:nth-child(5) {
+    clip-path: polygon(
+        90% 0,
+        100% 0,
+        calc(100% - var(--image-edge)) 47%
+    );
+}
+
+/* Right Upper Middle */
+
+.orderDeliveredRay:nth-child(6) {
+    clip-path: polygon(
+        100% 22%,
+        100% 35%,
+        calc(100% - var(--image-edge)) 55%
+    );
+}
+
+/* Right Lower Middle */
+
+.orderDeliveredRay:nth-child(7) {
+    clip-path: polygon(
+        100% 51%,
+        100% 65%,
+        calc(100% - var(--image-edge)) 65%
+    );
+}
+
+/* Right Bottom */
+
+.orderDeliveredRay:nth-child(8) {
+    clip-path: polygon(
+        100% 82%,
+        100% 94%,
+        calc(100% - var(--image-edge)) 78%
+    );
+}
+
+/* Smooth Fade */
+
+.orderDeliveredRays::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+
+    background: linear-gradient(
+        to bottom,
+        #16a34a 0%,
+        transparent 10%,
+        transparent 80%,
+        #16a34a 100%
+    );
+}
+
+/* ==========================
+   IMAGE SECTION
+========================== */
+
+.orderDeliveredImageSection {
+    position: relative;
+    z-index: 3;
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: transparent;
+    padding: 0 16px 20px;
+    margin: 0;
+    border: none;
+    box-shadow: none;
+    overflow: hidden;
+}
+
+/* Delivered Image */
+
+.orderDeliveredImage {
+    position: relative;
+    z-index: 10;
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+    object-fit: contain;
+    display: block;
+    background: transparent;
+    border: none;
+    outline: none;
+    margin: 0 auto;
+    padding: 0;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="orderDeliveredGreenSection">
+
+    <!-- Background Rays -->
+
+    <div class="orderDeliveredRays"
+         aria-hidden="true">
+
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+        <div class="orderDeliveredRay"></div>
+
+    </div>
+
+    <!-- Header -->
+
+    <div class="orderDeliveredHeader">
+
+        <div class="orderDeliveredTopBar">
+
+            <button class="orderDeliveredBack"
+                    aria-label="Go back"
+                    onclick="history.back()">
+
+                <i class="fa-solid fa-arrow-left"></i>
+
+            </button>
+
+            <div class="orderDeliveredRestaurantName"
+                 id="orderDeliveredRestaurantName">
+
+                Sri Venkateswara Family Restaurant
+
+            </div>
+
+            <button class="orderDeliveredHelp"
+                    id="orderDeliveredHelp"
+                    aria-label="Help">
+
+                <i class="fa-regular fa-circle-question"></i>
+
+            </button>
+
+        </div>
+
+        <!-- Time & Items -->
+
+        <div class="orderDeliveredMeta">
+
+            <span id="orderDeliveredTime">
+                8:30 AM
+            </span>
+
+            <span class="orderDeliveredDot"></span>
+
+            <span id="orderDeliveredItemsCount">
+                1 item
+            </span>
+
+        </div>
+
+    </div>
+
+    <!-- Delivered Image -->
+
+    <div class="orderDeliveredImageSection">
+
+        <img class="orderDeliveredImage"
+             src="delivered.webp"
+             alt="Order delivered">
+
+    </div>
+
+</div>
+
+<script>
+
+/* Sample Order Data */
+
+const deliveredRestaurantName =
+    "Sri Venkateswara Family Restaurant";
+
+let deliveredAt = "2026-12-04T08:30:00+05:30";
+
+let deliveredItemsCount = 1;
+
+/* Render Header */
+
+function orderDeliveredRenderHeader() {
+
+    document.getElementById(
+        "orderDeliveredRestaurantName"
+    ).textContent = deliveredRestaurantName;
+
+    const date = new Date(deliveredAt);
+
+    const formattedTime =
+        deliveredAt && !isNaN(date.getTime())
+
+        ? date.toLocaleTimeString("en-US", {
+
+            hour: "numeric",
+            minute: "2-digit",
+            hour12: true,
+            timeZone: "Asia/Kolkata"
+
+        })
+
+        : "Time unavailable";
+
+    document.getElementById(
+        "orderDeliveredTime"
+    ).textContent = formattedTime;
+
+    document.getElementById(
+        "orderDeliveredItemsCount"
+    ).textContent =
+
+        deliveredItemsCount +
+
+        (
+            deliveredItemsCount === 1
+                ? " item"
+                : " items"
+        );
+
+}
+
+orderDeliveredRenderHeader();
+
+/* Help & Support */
+
+document.getElementById(
+    "orderDeliveredHelp"
+).addEventListener("click", function () {
+
+    console.log("Open Help & Support");
+
+});
+
+</script>
+
+</body>
+</html>
