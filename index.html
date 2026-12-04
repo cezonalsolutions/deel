@@ -127,7 +127,7 @@ body {
 }
 
 /* ==========================
-   BACKGROUND RAYS
+   LIGHT BACKGROUND RAYS
 ========================== */
 
 .orderDeliveredRays {
@@ -140,18 +140,18 @@ body {
     pointer-events: none;
     overflow: hidden;
 
-    /* Rays Extended Towards Image */
-
     --image-edge: max(
         16px,
         calc(50% - 65px)
     );
 }
 
+/* Reduced Dark Green Opacity */
+
 .orderDeliveredRay {
     position: absolute;
     inset: 0;
-    background: rgba(0, 55, 15, 0.18);
+    background: rgba(0, 55, 15, 0.09);
 }
 
 /* Left Top */
